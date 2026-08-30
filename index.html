@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Golf Stock">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Golf Stock Manager</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#6b7280;--line:#e5e7eb;--navy:#0f172a;--blue:#1d4ed8;--green:#15803d;--red:#b91c1c;--amber:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 12px}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:12px;opacity:.8}
+.wrap{max-width:1050px;margin:auto;padding:12px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.tab{border:1px solid var(--line);background:#fff;color:var(--text);padding:11px 8px;border-radius:10px;font-weight:700;min-height:44px}.tab.active{background:var(--navy);color:#fff}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:22px;margin-top:3px}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr;gap:10px}
+label span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select,textarea,button{font:inherit;font-size:16px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}textarea{min-height:72px}
+button{min-height:44px;border:0;border-radius:10px;padding:10px 12px;font-weight:700}.primary{background:var(--blue);color:#fff}.success{background:#dcfce7;color:#166534}.danger{background:#fee2e2;color:#991b1b}.ghost{background:#fff;border:1px solid var(--line)}.secondary{background:#eef2ff;color:#1e3a8a}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.muted{font-size:12px;color:var(--muted)}.toolbar{display:grid;grid-template-columns:1fr;gap:8px}
+.sizeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.sizeBox{border:1px solid var(--line);border-radius:10px;padding:8px}.sizeBox .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.sizeBox input{margin-top:6px;text-align:center}
+.product{display:grid;grid-template-columns:92px 1fr;gap:10px}.thumb{width:92px;height:92px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}.code{font-weight:800}.meta{font-size:12px;color:var(--muted);margin-top:3px}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.badge{font-size:11px;padding:4px 7px;border-radius:999px;background:#eef2f7}.summary{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px;font-size:13px}.sold{color:var(--green);font-weight:800}.low{color:var(--amber);font-weight:800}.zero{color:var(--red);font-weight:800}
+.log{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:12px}.logItem{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.preview{width:100%;max-height:240px;object-fit:contain;border:1px dashed var(--line);border-radius:12px;background:#fff;display:none;margin-top:8px}.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px 8px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}.toolbar{grid-template-columns:1fr 220px 220px}.sizeGrid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>Golf Stock Manager</h1><p>Stok asal & baki mengikut design dan saiz</p></header>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab active" data-tab="dashboard">Baki Stok</button>
+    <button class="tab" data-tab="setup">Stok Asal</button>
+    <button class="tab" data-tab="transaction">Jual / Laras</button>
+  </div>
+
+  <section id="dashboard" class="panel active">
+    <div class="stats">
+      <div class="stat"><span>Jumlah Stok Asal</span><b id="sumOriginal">0</b></div>
+      <div class="stat"><span>Baki Semasa</span><b id="sumBalance">0</b></div>
+      <div class="stat"><span>Jumlah Keluar</span><b id="sumOut">0</b></div>
+      <div class="stat"><span>Jumlah Design</span><b id="sumDesign">0</b></div>
+    </div>
+    <div class="card">
+      <div class="toolbar">
+        <input id="search" placeholder="Cari kod / design...">
+        <select id="categoryFilter"><option value="">Semua kategori</option><option>Polo</option><option>Seluar</option><option>Jacket</option></select>
+        <select id="sizeFilter"><option value="">Semua saiz</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option></select>
+      </div>
+      <div id="productList"></div>
+    </div>
+  </section>
+
+  <section id="setup" class="panel">
+    <form id="productForm" class="card">
+      <div class="grid2">
+        <label><span>Kod Produk</span><input id="code" required placeholder="POLO-001"></label>
+        <label><span>Nama / Design</span><input id="name" required placeholder="Polo Biru Daun"></label>
+        <label><span>Kategori</span><select id="category"><option>Polo</option><option>Seluar</option><option>Jacket</option></select></label>
+        <label><span>Tarikh Stok Asal</span><input id="originalDate" type="date"></label>
+      </div>
+      <label style="margin-top:10px"><span>Gambar Produk</span><input id="imageInput" type="file" accept="image/*"></label>
+      <img id="preview" class="preview" alt="Pratonton produk">
+      <div style="margin-top:12px"><strong>Stok asal mengikut saiz</strong><div class="muted">Isi bilangan unit sebenar sebelum jualan bermula.</div></div>
+      <div id="originalSizeGrid" class="sizeGrid" style="margin-top:8px"></div>
+      <label style="margin-top:10px"><span>Catatan</span><textarea id="notes" placeholder="Contoh: Batch Ogos / supplier / harga modal"></textarea></label>
+      <div class="actions" style="margin-top:12px"><button class="primary" type="submit">Simpan Stok Asal</button><button id="clearForm" class="ghost" type="button">Kosongkan</button></div>
+      <div id="formMsg" class="muted" style="margin-top:8px"></div>
+    </form>
+  </section>
+
+  <section id="transaction" class="panel">
+    <div class="card">
+      <div class="grid2">
+        <label><span>Pilih Design</span><select id="txProduct"><option value="">-- Pilih produk --</option></select></label>
+        <label><span>Saiz</span><select id="txSize"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option></select></label>
+        <label><span>Jenis Transaksi</span><select id="txType"><option value="sale">Jual / Stok Keluar</option><option value="restock">Tambah Stok</option><option value="adjust">Laras Baki</option></select></label>
+        <label><span>Kuantiti</span><input id="txQty" type="number" min="0" value="1"></label>
+      </div>
+      <label id="adjustLabel" class="hidden" style="margin-top:10px"><span>Baki Baru</span><input id="txNewBalance" type="number" min="0" value="0"></label>
+      <label style="margin-top:10px"><span>Catatan Transaksi</span><input id="txNote" placeholder="Contoh: Jual kepada pelanggan / restock supplier"></label>
+      <div class="actions" style="margin-top:12px"><button id="saveTx" class="success" type="button">Simpan Transaksi</button></div>
+      <div id="txMsg" class="muted" style="margin-top:8px"></div>
+    </div>
+    <div class="card"><strong>Transaksi Terkini</strong><div id="txLog" class="log"></div></div>
+  </section>
+</div>
+
+<script>
+const SIZES=['S','M','L','XL','2XL','3XL','4XL'];
+const DB='GolfStockV2', P='products', T='transactions';
+let db,products=[],transactions=[],pendingImage='';
+
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains(P))d.createObjectStore(P,{keyPath:'id',autoIncrement:true});if(!d.objectStoreNames.contains(T))d.createObjectStore(T,{keyPath:'id',autoIncrement:true})};r.onsuccess=e=>{db=e.target.result;res()};r.onerror=()=>rej(r.error)})}
+function all(store){return new Promise((res,rej)=>{const r=db.transaction(store,'readonly').objectStore(store).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
+function add(store,obj){return new Promise((res,rej)=>{const r=db.transaction(store,'readwrite').objectStore(store).add(obj);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function put(store,obj){return new Promise((res,rej)=>{const r=db.transaction(store,'readwrite').objectStore(store).put(obj);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function clamp(v){v=Number(v);return Number.isFinite(v)?Math.max(0,Math.min(9999,Math.floor(v))):0}
+function total(o){return SIZES.reduce((a,s)=>a+clamp(o[s]),0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function compress(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function buildOriginalSizes(){const g=document.getElementById('originalSizeGrid');g.innerHTML='';SIZES.forEach(s=>{const d=document.createElement('div');d.className='sizeBox';d.innerHTML=`<div class="row"><b>${s}</b><span class="muted">unit</span></div><input data-size="${s}" type="number" min="0" value="0">`;g.appendChild(d)})}
+async function refresh(){products=await all(P);transactions=(await all(T)).sort((a,b)=>new Date(b.at)-new Date(a.at));renderDashboard();renderTxProducts();renderLog()}
+function renderDashboard(){document.getElementById('sumOriginal').textContent=products.reduce((a,p)=>a+total(p.original),0);document.getElementById('sumBalance').textContent=products.reduce((a,p)=>a+total(p.balance),0);document.getElementById('sumOut').textContent=products.reduce((a,p)=>a+(total(p.original)-total(p.balance)),0);document.getElementById('sumDesign').textContent=products.length;
+const q=document.getElementById('search').value.trim().toLowerCase(),cf=document.getElementById('categoryFilter').value,sf=document.getElementById('sizeFilter').value,l=document.getElementById('productList');l.innerHTML='';
+const arr=products.filter(p=>{if(q&&!(`${p.code} ${p.name}`.toLowerCase().includes(q)))return false;if(cf&&p.category!==cf)return false;if(sf&&clamp(p.balance[sf])<=0)return false;return true});
+if(!arr.length){l.innerHTML='<div class="empty">Belum ada stok atau tiada produk sepadan.</div>';return}
+arr.forEach(p=>{const b=total(p.balance),o=total(p.original),out=o-b,d=document.createElement('div');d.className='card';d.innerHTML=`<div class="product"><img class="thumb" src="${p.image||''}" alt="${esc(p.name)}"><div><div class="code">${esc(p.code)}</div><div>${esc(p.name)}</div><div class="meta">${esc(p.category)}</div><div class="badges">${SIZES.map(s=>`<span class="badge">${s}: ${clamp(p.balance[s])}</span>`).join('')}</div><div class="summary"><span>Asal: <b>${o}</b></span><span>Baki: <b class="${b===0?'zero':b<=3?'low':''}">${b}</b></span><span>Keluar: <b class="sold">${out}</b></span></div></div></div>`;l.appendChild(d)})}
+function renderTxProducts(){const s=document.getElementById('txProduct');const cur=s.value;s.innerHTML='<option value="">-- Pilih produk --</option>'+products.map(p=>`<option value="${p.id}">${esc(p.code)} — ${esc(p.name)}</option>`).join('');if([...s.options].some(o=>o.value===cur))s.value=cur}
+function renderLog(){const l=document.getElementById('txLog');l.innerHTML='';if(!transactions.length){l.innerHTML='<div class="empty">Belum ada transaksi.</div>';return}transactions.slice(0,30).forEach(t=>{const p=products.find(x=>x.id===t.productId);const name=p?`${p.code} ${p.name}`:'Produk dipadam';const row=document.createElement('div');row.className='logItem';row.innerHTML=`<div><b>${esc(name)}</b><br>${esc(t.typeLabel)} • Saiz ${esc(t.size)} • ${esc(t.note||'')}</div><div>${t.qty!=null?esc(t.qty):''}<br><span class="muted">${new Date(t.at).toLocaleString('ms-MY')}</span></div>`;l.appendChild(row)})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+document.getElementById('imageInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;pendingImage=await compress(f);const p=document.getElementById('preview');p.src=pendingImage;p.style.display='block'});
+document.getElementById('productForm').addEventListener('submit',async e=>{e.preventDefault();const code=document.getElementById('code').value.trim().toUpperCase(),name=document.getElementById('name').value.trim();if(!code||!name)return;if(products.some(p=>p.code.toUpperCase()===code)){document.getElementById('formMsg').textContent='Kod produk sudah digunakan.';return}const original={},balance={};document.querySelectorAll('#originalSizeGrid input').forEach(i=>original[i.dataset.size]=balance[i.dataset.size]=clamp(i.value));await add(P,{code,name,category:document.getElementById('category').value,originalDate:document.getElementById('originalDate').value,image:pendingImage,notes:document.getElementById('notes').value.trim(),original,balance,createdAt:new Date().toISOString()});document.getElementById('productForm').reset();pendingImage='';document.getElementById('preview').style.display='none';buildOriginalSizes();document.getElementById('formMsg').textContent='Stok asal berjaya disimpan.';await refresh()});
+document.getElementById('clearForm').addEventListener('click',()=>{document.getElementById('productForm').reset();pendingImage='';document.getElementById('preview').style.display='none';buildOriginalSizes()});
+['search','categoryFilter','sizeFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderDashboard));
+document.getElementById('txType').addEventListener('change',e=>document.getElementById('adjustLabel').classList.toggle('hidden',e.target.value!=='adjust'));
+document.getElementById('saveTx').addEventListener('click',async()=>{const pid=Number(document.getElementById('txProduct').value),size=document.getElementById('txSize').value,type=document.getElementById('txType').value,qty=clamp(document.getElementById('txQty').value),note=document.getElementById('txNote').value.trim(),p=products.find(x=>x.id===pid);if(!p){document.getElementById('txMsg').textContent='Sila pilih design.';return}let label='';if(type==='sale'){if(qty<1){document.getElementById('txMsg').textContent='Kuantiti mesti sekurang-kurangnya 1.';return}if(clamp(p.balance[size])<qty){document.getElementById('txMsg').textContent='Stok tidak mencukupi untuk saiz ini.';return}p.balance[size]-=qty;label='Jual / Stok Keluar'}else if(type==='restock'){if(qty<1){document.getElementById('txMsg').textContent='Kuantiti mesti sekurang-kurangnya 1.';return}p.balance[size]+=qty;p.original[size]+=qty;label='Tambah Stok'}else{const nb=clamp(document.getElementById('txNewBalance').value);p.balance[size]=nb;if(nb>p.original[size])p.original[size]=nb;label='Laras Baki'}await put(P,p);await add(T,{productId:p.id,size,type,typeLabel:label,qty:type==='adjust'?clamp(document.getElementById('txNewBalance').value):qty,note,at:new Date().toISOString()});document.getElementById('txMsg').textContent='Transaksi berjaya disimpan.';await refresh()});
+(async()=>{buildOriginalSizes();const d=new Date();document.getElementById('originalDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;await openDB();await refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
+</script>
+</body>
+</html>
