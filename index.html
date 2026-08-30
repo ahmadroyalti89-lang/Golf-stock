@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Golf Stock Manager</title>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#6b7280;--line:#e5e7eb;--navy:#0f172a;--blue:#1d4ed8;--green:#15803d;--red:#b91c1c;--amber:#b45309}
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#6b7280;--line:#e5e7eb;--navy:#0f172a;--blue:#1d4ed8;--green:#15803d;--red:#dc2626;--amber:#b45309}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
 header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 14px 12px}
 header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:12px;opacity:.8}
@@ -18,48 +18,40 @@ header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:12px;opacity
 .tab{border:1px solid var(--line);background:#fff;color:var(--text);padding:11px 8px;border-radius:10px;font-weight:700;min-height:44px}.tab.active{background:var(--navy);color:#fff}
 .panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:22px;margin-top:3px}
-.grid2{display:grid;grid-template-columns:1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px}.toolbar{display:grid;grid-template-columns:1fr;gap:8px}
 label span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select,textarea,button{font:inherit;font-size:16px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}textarea{min-height:72px}
 button{min-height:44px;border:0;border-radius:10px;padding:10px 12px;font-weight:700}.primary{background:var(--blue);color:#fff}.success{background:#dcfce7;color:#166534}.danger{background:#fee2e2;color:#991b1b}.ghost{background:#fff;border:1px solid var(--line)}.secondary{background:#eef2ff;color:#1e3a8a}
-.actions{display:flex;flex-wrap:wrap;gap:8px}.muted{font-size:12px;color:var(--muted)}.toolbar{display:grid;grid-template-columns:1fr;gap:8px}
-.sizeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.sizeBox{border:1px solid var(--line);border-radius:10px;padding:8px}.sizeBox .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.sizeBox input{margin-top:6px;text-align:center}
-.product{display:grid;grid-template-columns:92px 1fr;gap:10px}.thumb{width:92px;height:92px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}.code{font-weight:800}.meta{font-size:12px;color:var(--muted);margin-top:3px}
-.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.badge{font-size:11px;padding:4px 7px;border-radius:999px;background:#eef2f7}.summary{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px;font-size:13px}.sold{color:var(--green);font-weight:800}.low{color:var(--amber);font-weight:800}.zero{color:var(--red);font-weight:800}
-.log{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:12px}.logItem{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
-.preview{width:100%;max-height:240px;object-fit:contain;border:1px dashed var(--line);border-radius:12px;background:#fff;display:none;margin-top:8px}.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px 8px}
-
-.quickBtn{margin-left:auto;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;min-height:38px;padding:7px 10px}
-.modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}
-.modalBox{width:100%;max-width:720px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-.modalHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.modalHead h2{font-size:18px;margin:0}.closeBtn{background:#f3f4f6;min-width:44px}
-.quickRow{display:grid;grid-template-columns:56px 1fr 1fr;gap:7px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
-.quickRow b{text-align:center}.quickRow input{text-align:center;padding:10px}
-.quickActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-
-@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}.toolbar{grid-template-columns:1fr 220px 220px}.sizeGrid{grid-template-columns:repeat(4,1fr)}}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.muted{font-size:12px;color:var(--muted)}.preview{width:100%;max-height:240px;object-fit:contain;border:1px dashed var(--line);border-radius:12px;background:#fff;display:none;margin-top:8px}
+.product{display:grid;grid-template-columns:92px 1fr;gap:10px}.thumb{width:92px;height:92px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}.code{font-weight:800}.meta{font-size:12px;color:var(--muted);margin-top:3px}
+.stockTable{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}table{width:100%;border-collapse:collapse;min-width:680px}th,td{border-bottom:1px solid var(--line);padding:7px;text-align:center}th{font-size:12px;background:#f8fafc}td:first-child,th:first-child{text-align:left}
+.in{color:var(--green);font-weight:800}.out{color:var(--red);font-weight:800}.bal{color:var(--blue);font-weight:800}.summary{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:13px}
+.quickBtn{margin-left:auto;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;min-height:38px;padding:7px 10px}.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px 8px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}.modalBox{width:100%;max-width:720px;max-height:90vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.modalHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.closeBtn{background:#f3f4f6;min-width:44px}
+.sizeGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.sizeBox{border:1px solid var(--line);border-radius:10px;padding:8px}.sizeBox .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.sizeBox input{text-align:center;margin-top:6px}
+.logItem{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12px}
+@media(min-width:760px){.tabs{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.grid2{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr 240px 220px}.sizeGrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header><h1>Golf Stock Manager</h1><p>Stok asal & baki mengikut design dan saiz</p></header>
+<header><h1>Golf Stock Manager</h1><p>Stok Masuk + Jualan = Baki Stok</p></header>
 <div class="wrap">
   <div class="tabs">
-    <button class="tab active" data-tab="dashboard">Baki Stok</button>
-    <button class="tab" data-tab="setup">Stok Asal</button>
-    <button class="tab" data-tab="edit">Edit Stok</button>
-    <button class="tab" data-tab="editSales">Edit Jualan</button>
-    <button class="tab" data-tab="transaction">Jual / Laras</button>
+    <button class="tab active" data-tab="summary">Rumusan</button>
+    <button class="tab" data-tab="entry">Stok & Jualan</button>
+    <button class="tab" data-tab="records">Rekod</button>
   </div>
 
-  <section id="dashboard" class="panel active">
+  <section id="summary" class="panel active">
     <div class="stats">
-      <div class="stat"><span>Jumlah Stok Asal</span><b id="sumOriginal">0</b></div>
-      <div class="stat"><span>Baki Semasa</span><b id="sumBalance">0</b></div>
-      <div class="stat"><span>Jumlah Keluar</span><b id="sumOut">0</b></div>
       <div class="stat"><span>Jumlah Design</span><b id="sumDesign">0</b></div>
+      <div class="stat"><span>Jumlah Stok Masuk</span><b id="sumIn">0</b></div>
+      <div class="stat"><span>Jumlah Jualan</span><b id="sumSales">0</b></div>
+      <div class="stat"><span>Baki Stok</span><b id="sumBalance">0</b></div>
     </div>
     <div class="card">
       <div class="toolbar">
-        <input id="search" placeholder="Cari kod / design...">
+        <select id="designFilter"><option value="">Pilih Kod / Design</option></select>
         <select id="categoryFilter"><option value="">Semua kategori</option><option>Polo</option><option>Seluar</option><option>Jacket</option></select>
         <select id="sizeFilter"><option value="">Semua saiz</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option></select>
       </div>
@@ -67,368 +59,208 @@ button{min-height:44px;border:0;border-radius:10px;padding:10px 12px;font-weight
     </div>
   </section>
 
-  <section id="setup" class="panel">
-    <form id="productForm" class="card">
-      <div class="grid2">
-        <label><span>Kod Produk</span><input id="code" required placeholder="POLO-001"></label>
-        <label><span>Nama / Design</span><input id="name" required placeholder="Polo Biru Daun"></label>
-        <label><span>Kategori</span><select id="category"><option>Polo</option><option>Seluar</option><option>Jacket</option></select></label>
-        <label><span>Tarikh Stok Asal</span><input id="originalDate" type="date"></label>
-      </div>
-      <label style="margin-top:10px"><span>Gambar Produk</span><input id="imageInput" type="file" accept="image/*"></label>
-      <img id="preview" class="preview" alt="Pratonton produk">
-      <div style="margin-top:12px"><strong>Stok asal mengikut saiz</strong><div class="muted">Isi bilangan unit sebenar sebelum jualan bermula.</div></div>
-      <div id="originalSizeGrid" class="sizeGrid" style="margin-top:8px"></div>
-      <label style="margin-top:10px"><span>Catatan</span><textarea id="notes" placeholder="Contoh: Batch Ogos / supplier / harga modal"></textarea></label>
-      <div class="actions" style="margin-top:12px"><button class="primary" type="submit">Simpan Stok Asal</button><button id="clearForm" class="ghost" type="button">Kosongkan</button></div>
-      <div id="formMsg" class="muted" style="margin-top:8px"></div>
-    </form>
-  </section>
-
-
-  <section id="edit" class="panel">
-    <div class="card">
-      <label><span>Pilih Design Untuk Edit</span>
-        <select id="editProduct"><option value="">-- Pilih produk --</option></select>
-      </label>
-    </div>
-
-    <div id="editCard" class="card hidden">
-      <div class="grid2">
-        <label><span>Kod Produk</span><input id="editCode"></label>
-        <label><span>Nama / Design</span><input id="editName"></label>
-        <label><span>Kategori</span>
-          <select id="editCategory"><option>Polo</option><option>Seluar</option><option>Jacket</option></select>
-        </label>
-        <label><span>Tarikh Stok Asal</span><input id="editDate" type="date"></label>
-      </div>
-
-      <label style="margin-top:10px"><span>Tukar Gambar</span><input id="editImageInput" type="file" accept="image/*"></label>
-      <img id="editPreview" class="preview" alt="Gambar produk">
-
-      <div style="margin-top:12px"><strong>Edit Stok Asal & Baki Semasa ikut saiz</strong>
-        <div class="muted">Betulkan stok asal atau baki semasa jika tersalah isi.</div>
-      </div>
-      <div id="editSizeGrid" class="sizeGrid" style="margin-top:8px"></div>
-
-      <label style="margin-top:10px"><span>Catatan</span><textarea id="editNotes"></textarea></label>
-
-      <div class="actions" style="margin-top:12px">
-        <button id="saveEdit" class="success" type="button">Simpan Edit</button>
-        <button id="deleteEdit" class="danger" type="button">Padam Design</button>
-      </div>
-      <div id="editMsg" class="muted" style="margin-top:8px"></div>
-    </div>
-  </section>
-
-
-  <section id="editSales" class="panel">
-    <div class="card">
-      <label><span>Pilih Rekod Jualan</span>
-        <select id="editSaleSelect"><option value="">-- Pilih jualan --</option></select>
-      </label>
-    </div>
-
-    <div id="editSaleCard" class="card hidden">
-      <div class="grid2">
-        <label><span>Design</span><input id="editSaleProductName" readonly></label>
-        <label><span>Saiz</span>
-          <select id="editSaleSize">
-            <option>S</option><option>M</option><option>L</option><option>XL</option>
-            <option>2XL</option><option>3XL</option><option>4XL</option>
-          </select>
-        </label>
-        <label><span>Kuantiti Jualan</span><input id="editSaleQty" type="number" min="1" value="1"></label>
-        <label><span>Tarikh / Masa Rekod</span><input id="editSaleDate" readonly></label>
-      </div>
-      <label style="margin-top:10px"><span>Catatan Jualan</span><input id="editSaleNote"></label>
-
-      <div class="note">
-        Jika tersalah pilih saiz atau kuantiti semasa merekod jualan, betulkan di sini.
-        Sistem akan pulangkan stok lama dahulu, kemudian tolak semula berdasarkan saiz dan kuantiti baharu.
-      </div>
-
-      <div class="actions" style="margin-top:12px">
-        <button id="saveSaleEdit" class="success" type="button">Simpan Edit Jualan</button>
-        <button id="deleteSale" class="danger" type="button">Padam Jualan</button>
-      </div>
-      <div id="editSaleMsg" class="muted" style="margin-top:8px"></div>
-    </div>
-  </section>
-
-  <section id="transaction" class="panel">
+  <section id="entry" class="panel">
     <div class="card">
       <div class="grid2">
-        <label><span>Pilih Design</span><select id="txProduct"><option value="">-- Pilih produk --</option></select></label>
-        <label><span>Saiz</span><select id="txSize"><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option></select></label>
-        <label><span>Jenis Transaksi</span><select id="txType"><option value="sale">Jual / Stok Keluar</option><option value="restock">Tambah Stok</option><option value="adjust">Laras Baki</option></select></label>
-        <label><span>Kuantiti</span><input id="txQty" type="number" min="0" value="1"></label>
+        <label><span>Kod / Design</span><select id="entryDesign"><option value="">-- Pilih design sedia ada --</option></select></label>
+        <label><span>Tarikh</span><input id="entryDate" type="date"></label>
       </div>
-      <label id="adjustLabel" class="hidden" style="margin-top:10px"><span>Baki Baru</span><input id="txNewBalance" type="number" min="0" value="0"></label>
-      <label style="margin-top:10px"><span>Catatan Transaksi</span><input id="txNote" placeholder="Contoh: Jual kepada pelanggan / restock supplier"></label>
-      <div class="actions" style="margin-top:12px"><button id="saveTx" class="success" type="button">Simpan Transaksi</button></div>
-      <div id="txMsg" class="muted" style="margin-top:8px"></div>
+      <div class="actions" style="margin-top:10px"><button id="newDesignBtn" class="secondary" type="button">+ Design Baru</button></div>
     </div>
-    <div class="card"><strong>Transaksi Terkini</strong><div id="txLog" class="log"></div></div>
+
+    <div id="newDesignCard" class="card hidden">
+      <div class="grid2">
+        <label><span>Kod Design</span><input id="newCode" placeholder="PG1"></label>
+        <label><span>Nama Design</span><input id="newName" placeholder="Sundayred biru cair"></label>
+        <label><span>Kategori</span><select id="newCategory"><option>Polo</option><option>Seluar</option><option>Jacket</option></select></label>
+        <label><span>Gambar Design</span><input id="newImage" type="file" accept="image/*" capture="environment"></label>
+      </div>
+      <img id="newPreview" class="preview" alt="Pratonton">
+      <label style="margin-top:10px"><span>Catatan</span><textarea id="newNotes"></textarea></label>
+      <div class="actions" style="margin-top:10px"><button id="saveNewDesign" class="primary" type="button">Simpan Design</button></div>
+      <div id="newMsg" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <div id="entryCard" class="card hidden">
+      <div><strong id="entryTitle"></strong><div class="muted">Isi Stok Masuk dan Jualan untuk setiap saiz. Baki dikira automatik.</div></div>
+      <div class="stockTable">
+        <table>
+          <thead><tr><th>Saiz</th><th>Stok Masuk</th><th>Jualan</th><th>Baki</th></tr></thead>
+          <tbody id="entryRows"></tbody>
+          <tfoot><tr><th>Jumlah</th><th id="entryTotalIn" class="in">0</th><th id="entryTotalSales" class="out">0</th><th id="entryTotalBalance" class="bal">0</th></tr></tfoot>
+        </table>
+      </div>
+      <div class="actions" style="margin-top:10px"><button id="saveEntry" class="success" type="button">Simpan Rekod</button></div>
+      <div id="entryMsg" class="muted" style="margin-top:8px"></div>
+    </div>
   </section>
 
-<div id="quickModal" class="modal hidden">
+  <section id="records" class="panel">
+    <div class="card"><strong>Rekod Stok Masuk & Jualan</strong><div id="recordList"></div></div>
+  </section>
+</div>
+
+<div id="detailModal" class="modal hidden">
   <div class="modalBox">
     <div class="modalHead">
-      <div><h2 id="quickTitle">Edit Stok & Jualan</h2><div id="quickSub" class="muted"></div></div>
-      <button id="closeQuick" class="closeBtn" type="button">✕</button>
+      <div><h2 id="detailTitle" style="margin:0;font-size:18px"></h2><div id="detailMeta" class="muted"></div></div>
+      <button id="closeDetail" class="closeBtn" type="button">✕</button>
     </div>
-    <div class="muted">Baki semasa boleh dibetulkan terus. Untuk jualan, masukkan kuantiti pada ruangan “Jual”.</div>
-    <div style="display:grid;grid-template-columns:56px 1fr 1fr;gap:7px;margin-top:10px;font-size:12px;font-weight:800;text-align:center">
-      <span>Saiz</span><span>Baki</span><span>Jual</span>
+    <img id="detailImg" class="preview" style="display:block" alt="Gambar design">
+    <div class="stockTable"><table><thead><tr><th>Saiz</th><th>Stok Masuk</th><th>Jualan</th><th>Baki</th></tr></thead><tbody id="detailRows"></tbody></table></div>
+    <div class="actions" style="margin-top:10px">
+      <button id="editDesignBtn" class="secondary" type="button">Edit Design</button>
+      <button id="deleteDesignBtn" class="danger" type="button">Padam Design</button>
     </div>
-    <div id="quickGrid"></div>
-    <div class="quickActions">
-      <button id="saveQuickStock" class="secondary" type="button">Simpan Baki</button>
-      <button id="saveQuickSale" class="success" type="button">Rekod Jualan</button>
-    </div>
-    <div id="quickMsg" class="muted" style="margin-top:8px"></div>
   </div>
 </div>
 
+<div id="editDesignModal" class="modal hidden">
+  <div class="modalBox">
+    <div class="modalHead"><h2 style="margin:0;font-size:18px">Edit Design</h2><button id="closeEditDesign" class="closeBtn" type="button">✕</button></div>
+    <div class="grid2">
+      <label><span>Kod</span><input id="editCode"></label>
+      <label><span>Nama Design</span><input id="editName"></label>
+      <label><span>Kategori</span><select id="editCategory"><option>Polo</option><option>Seluar</option><option>Jacket</option></select></label>
+      <label><span>Tukar Gambar</span><input id="editImage" type="file" accept="image/*" capture="environment"></label>
+    </div>
+    <img id="editPreview" class="preview" alt="Gambar design">
+    <label style="margin-top:10px"><span>Catatan</span><textarea id="editNotes"></textarea></label>
+    <div class="actions" style="margin-top:10px"><button id="saveDesignEdit" class="success" type="button">Simpan Edit</button></div>
+  </div>
+</div>
+
+<div id="editRecordModal" class="modal hidden">
+  <div class="modalBox">
+    <div class="modalHead"><h2 style="margin:0;font-size:18px">Edit Rekod</h2><button id="closeEditRecord" class="closeBtn" type="button">✕</button></div>
+    <div id="editRecordTitle" class="muted"></div>
+    <div class="stockTable"><table><thead><tr><th>Saiz</th><th>Stok Masuk</th><th>Jualan</th><th>Baki Selepas Rekod</th></tr></thead><tbody id="editRecordRows"></tbody></table></div>
+    <div class="actions" style="margin-top:10px">
+      <button id="saveRecordEdit" class="success" type="button">Simpan Edit</button>
+      <button id="deleteRecordBtn" class="danger" type="button">Padam Rekod</button>
+    </div>
+  </div>
 </div>
 
 <script>
 const SIZES=['S','M','L','XL','2XL','3XL','4XL'];
-const DB='GolfStockV2', P='products', T='transactions';
-let db,products=[],transactions=[],pendingImage='',pendingEditImage='';
+const DB='GolfStockV6', DS='designs', RS='records';
+let db,designs=[],records=[],newImageData='',editImageData='';
 
-function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains(P))d.createObjectStore(P,{keyPath:'id',autoIncrement:true});if(!d.objectStoreNames.contains(T))d.createObjectStore(T,{keyPath:'id',autoIncrement:true})};r.onsuccess=e=>{db=e.target.result;res()};r.onerror=()=>rej(r.error)})}
-function all(store){return new Promise((res,rej)=>{const r=db.transaction(store,'readonly').objectStore(store).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains(DS))d.createObjectStore(DS,{keyPath:'id',autoIncrement:true});if(!d.objectStoreNames.contains(RS))d.createObjectStore(RS,{keyPath:'id',autoIncrement:true})};r.onsuccess=e=>{db=e.target.result;res()};r.onerror=()=>rej(r.error)})}
+function getAll(store){return new Promise((res,rej)=>{const r=db.transaction(store,'readonly').objectStore(store).getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>rej(r.error)})}
 function add(store,obj){return new Promise((res,rej)=>{const r=db.transaction(store,'readwrite').objectStore(store).add(obj);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 function put(store,obj){return new Promise((res,rej)=>{const r=db.transaction(store,'readwrite').objectStore(store).put(obj);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
 function remove(store,id){return new Promise((res,rej)=>{const r=db.transaction(store,'readwrite').objectStore(store).delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
 function clamp(v){v=Number(v);return Number.isFinite(v)?Math.max(0,Math.min(9999,Math.floor(v))):0}
-function total(o){return SIZES.reduce((a,s)=>a+clamp(o[s]),0)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function compress(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
-function buildOriginalSizes(){const g=document.getElementById('originalSizeGrid');g.innerHTML='';SIZES.forEach(s=>{const d=document.createElement('div');d.className='sizeBox';d.innerHTML=`<div class="row"><b>${s}</b><span class="muted">unit</span></div><input data-size="${s}" type="number" min="0" value="0">`;g.appendChild(d)})}
-async function refresh(){products=await all(P);transactions=(await all(T)).sort((a,b)=>new Date(b.at)-new Date(a.at));renderDashboard();renderTxProducts();renderLog()}
-function renderDashboard(){document.getElementById('sumOriginal').textContent=products.reduce((a,p)=>a+total(p.original),0);document.getElementById('sumBalance').textContent=products.reduce((a,p)=>a+total(p.balance),0);document.getElementById('sumOut').textContent=products.reduce((a,p)=>a+(total(p.original)-total(p.balance)),0);document.getElementById('sumDesign').textContent=products.length;
-const q=document.getElementById('search').value.trim().toLowerCase(),cf=document.getElementById('categoryFilter').value,sf=document.getElementById('sizeFilter').value,l=document.getElementById('productList');l.innerHTML='';
-const arr=products.filter(p=>{if(q&&!(`${p.code} ${p.name}`.toLowerCase().includes(q)))return false;if(cf&&p.category!==cf)return false;if(sf&&clamp(p.balance[sf])<=0)return false;return true});
-if(!arr.length){l.innerHTML='<div class="empty">Belum ada stok atau tiada produk sepadan.</div>';return}
-arr.forEach(p=>{const b=total(p.balance),o=total(p.original),out=o-b,d=document.createElement('div');d.className='card';d.innerHTML=`<div class="product"><img class="thumb" src="${p.image||''}" alt="${esc(p.name)}"><div><div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1"><div class="code">${esc(p.code)}</div><div>${esc(p.name)}</div><div class="meta">${esc(p.category)}</div></div><button class="quickBtn" type="button" onclick="openQuick(${p.id})">✏️ Edit</button></div><div class="badges">${SIZES.map(s=>`<span class="badge">${s}: ${clamp(p.balance[s])}</span>`).join('')}</div><div class="summary"><span>Asal: <b>${o}</b></span><span>Baki: <b class="${b===0?'zero':b<=3?'low':''}">${b}</b></span><span>Keluar: <b class="sold">${out}</b></span></div></div></div>`;l.appendChild(d)})}
-function renderTxProducts(){
-const opts='<option value="">-- Pilih produk --</option>'+products.map(p=>`<option value="${p.id}">${esc(p.code)} — ${esc(p.name)}</option>`).join('');
-const tx=document.getElementById('txProduct'), ed=document.getElementById('editProduct');
-const txCur=tx.value, edCur=ed.value;
-tx.innerHTML=opts; ed.innerHTML=opts;
-if([...tx.options].some(o=>o.value===txCur))tx.value=txCur;
-if([...ed.options].some(o=>o.value===edCur))ed.value=edCur;
-}
+function compress(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.76))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
 
-function buildEditSizes(p){
-  const g=document.getElementById('editSizeGrid');g.innerHTML='';
-  SIZES.forEach(s=>{
-    const d=document.createElement('div');d.className='sizeBox';
-    d.innerHTML=`<div class="row"><b>${s}</b><span class="muted">asal / baki</span></div>
-      <label><span class="muted">Stok Asal</span><input class="editOriginal" data-size="${s}" type="number" min="0" value="${clamp(p.original[s])}"></label>
-      <label><span class="muted">Baki Semasa</span><input class="editBalance" data-size="${s}" type="number" min="0" value="${clamp(p.balance[s])}"></label>`;
-    g.appendChild(d);
+function totalsForDesign(id){
+  const t={in:{},sales:{},balance:{}};SIZES.forEach(s=>t.in[s]=t.sales[s]=t.balance[s]=0);
+  records.filter(r=>r.designId===id).forEach(r=>SIZES.forEach(s=>{t.in[s]+=clamp(r.inQty[s]);t.sales[s]+=clamp(r.salesQty[s])}));
+  SIZES.forEach(s=>t.balance[s]=t.in[s]-t.sales[s]);
+  return t;
+}
+function sumObj(o){return SIZES.reduce((a,s)=>a+clamp(o[s]),0)}
+
+async function refresh(){
+  designs=await getAll(DS);records=(await getAll(RS)).sort((a,b)=>new Date(b.at)-new Date(a.at));
+  renderFilters();renderSummary();renderEntryDesigns();renderRecords();
+}
+function renderFilters(){
+  const opts='<option value="">Pilih Kod / Design</option>'+designs.map(d=>`<option value="${d.id}">${esc(d.code)} — ${esc(d.name)}</option>`).join('');
+  document.getElementById('designFilter').innerHTML=opts;
+}
+function renderSummary(){
+  const allT=designs.map(d=>totalsForDesign(d.id));
+  document.getElementById('sumDesign').textContent=designs.length;
+  document.getElementById('sumIn').textContent=allT.reduce((a,t)=>a+sumObj(t.in),0);
+  document.getElementById('sumSales').textContent=allT.reduce((a,t)=>a+sumObj(t.sales),0);
+  document.getElementById('sumBalance').textContent=allT.reduce((a,t)=>a+sumObj(t.balance),0);
+
+  const did=document.getElementById('designFilter').value,cf=document.getElementById('categoryFilter').value,sf=document.getElementById('sizeFilter').value,l=document.getElementById('productList');
+  l.innerHTML='';
+  const arr=designs.filter(d=>{if(did&&String(d.id)!==String(did))return false;if(cf&&d.category!==cf)return false;if(sf&&totalsForDesign(d.id).balance[sf]<=0)return false;return true});
+  if(!arr.length){l.innerHTML='<div class="empty">Belum ada design atau stok.</div>';return}
+  arr.forEach(d=>{
+    const t=totalsForDesign(d.id),card=document.createElement('div');card.className='card';
+    card.innerHTML=`<div class="product">
+      <img class="thumb" src="${d.image||''}" alt="${esc(d.name)}" onclick="openDetail(${d.id})">
+      <div><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><div class="code">${esc(d.code)}</div><div>${esc(d.name)}</div><div class="meta">${esc(d.category)}</div></div><button class="quickBtn" onclick="openDetail(${d.id})">›</button></div>
+      <div class="stockTable"><table><thead><tr><th>Saiz</th>${SIZES.map(s=>`<th>${s}</th>`).join('')}<th>Jumlah</th></tr></thead>
+      <tbody>
+        <tr><th class="in">Stok Masuk</th>${SIZES.map(s=>`<td>${t.in[s]}</td>`).join('')}<td class="in">${sumObj(t.in)}</td></tr>
+        <tr><th class="out">Jualan</th>${SIZES.map(s=>`<td>${t.sales[s]}</td>`).join('')}<td class="out">${sumObj(t.sales)}</td></tr>
+        <tr><th class="bal">Baki Stok</th>${SIZES.map(s=>`<td>${t.balance[s]}</td>`).join('')}<td class="bal">${sumObj(t.balance)}</td></tr>
+      </tbody></table></div></div></div>`;
+    l.appendChild(card)
   });
 }
-function openEdit(id){
-  const p=products.find(x=>String(x.id)===String(id)), card=document.getElementById('editCard');
-  if(!p){card.classList.add('hidden');return}
-  card.classList.remove('hidden');card.dataset.id=p.id;pendingEditImage='';
-  document.getElementById('editCode').value=p.code||'';
-  document.getElementById('editName').value=p.name||'';
-  document.getElementById('editCategory').value=p.category||'Polo';
-  document.getElementById('editDate').value=p.originalDate||'';
-  document.getElementById('editNotes').value=p.notes||'';
-  const prev=document.getElementById('editPreview');
-  prev.src=p.image||'';prev.style.display=p.image?'block':'none';
-  buildEditSizes(p);
-  document.getElementById('editMsg').textContent='';
+function renderEntryDesigns(){
+  const s=document.getElementById('entryDesign'),cur=s.value;
+  s.innerHTML='<option value="">-- Pilih design sedia ada --</option>'+designs.map(d=>`<option value="${d.id}">${esc(d.code)} — ${esc(d.name)}</option>`).join('');
+  if([...s.options].some(o=>o.value===cur))s.value=cur;
 }
-
-function renderSaleEditSelect(){
-  const sel=document.getElementById('editSaleSelect');
-  const cur=sel.value;
-  const sales=transactions.filter(t=>t.type==='sale');
-  sel.innerHTML='<option value="">-- Pilih jualan --</option>'+sales.map(t=>{
-    const p=products.find(x=>x.id===t.productId);
-    const label=p?`${p.code} — ${p.name}`:'Produk tidak ditemui';
-    const when=t.at?new Date(t.at).toLocaleString('ms-MY'):'';
-    return `<option value="${t.id}">${esc(label)} | ${esc(t.size)} | ${clamp(t.qty)} unit | ${esc(when)}</option>`;
-  }).join('');
-  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+function buildEntry(id){
+  const d=designs.find(x=>x.id===Number(id)),card=document.getElementById('entryCard');
+  if(!d){card.classList.add('hidden');return}
+  card.classList.remove('hidden');card.dataset.id=d.id;document.getElementById('entryTitle').textContent=`${d.code} — ${d.name}`;
+  const tb=document.getElementById('entryRows');tb.innerHTML='';
+  SIZES.forEach(s=>{const tr=document.createElement('tr');tr.innerHTML=`<td><b>${s}</b></td><td><input class="eIn" data-size="${s}" type="number" min="0" value="0"></td><td><input class="eSales" data-size="${s}" type="number" min="0" value="0"></td><td class="eBal bal" data-size="${s}">${totalsForDesign(d.id).balance[s]}</td>`;tb.appendChild(tr)});
+  tb.querySelectorAll('input').forEach(i=>i.addEventListener('input',updateEntryTotals));updateEntryTotals();
 }
-function openSaleEdit(id){
-  const t=transactions.find(x=>String(x.id)===String(id)),card=document.getElementById('editSaleCard');
-  if(!t||t.type!=='sale'){card.classList.add('hidden');return}
-  const p=products.find(x=>x.id===t.productId);
-  card.classList.remove('hidden');card.dataset.id=t.id;
-  document.getElementById('editSaleProductName').value=p?`${p.code} — ${p.name}`:'Produk tidak ditemui';
-  document.getElementById('editSaleSize').value=t.size;
-  document.getElementById('editSaleQty').value=clamp(t.qty)||1;
-  document.getElementById('editSaleDate').value=t.at?new Date(t.at).toLocaleString('ms-MY'):'';
-  document.getElementById('editSaleNote').value=t.note||'';
-  document.getElementById('editSaleMsg').textContent='';
+function updateEntryTotals(){
+  const id=Number(document.getElementById('entryCard').dataset.id),base=totalsForDesign(id);let ti=0,ts=0,tb=0;
+  SIZES.forEach(s=>{const i=clamp(document.querySelector(`.eIn[data-size="${s}"]`).value),sa=clamp(document.querySelector(`.eSales[data-size="${s}"]`).value);const b=base.balance[s]+i-sa;document.querySelector(`.eBal[data-size="${s}"]`).textContent=b;ti+=i;ts+=sa;tb+=b});
+  document.getElementById('entryTotalIn').textContent=ti;document.getElementById('entryTotalSales').textContent=ts;document.getElementById('entryTotalBalance').textContent=tb;
 }
-
-function openQuick(id){
-  const p=products.find(x=>x.id===Number(id));if(!p)return;
-  const m=document.getElementById('quickModal');m.dataset.id=p.id;
-  document.getElementById('quickTitle').textContent='Edit Stok & Jualan';
-  document.getElementById('quickSub').textContent=`${p.code} — ${p.name}`;
-  document.getElementById('quickMsg').textContent='';
-  const g=document.getElementById('quickGrid');g.innerHTML='';
-  SIZES.forEach(s=>{
-    const r=document.createElement('div');r.className='quickRow';
-    r.innerHTML=`<b>${s}</b><input class="quickBalance" data-size="${s}" type="number" min="0" value="${clamp(p.balance[s])}"><input class="quickSale" data-size="${s}" type="number" min="0" value="0">`;
-    g.appendChild(r);
-  });
+function renderRecords(){
+  const l=document.getElementById('recordList');l.innerHTML='';
+  if(!records.length){l.innerHTML='<div class="empty">Belum ada rekod.</div>';return}
+  records.forEach(r=>{const d=designs.find(x=>x.id===r.designId);if(!d)return;const row=document.createElement('div');row.className='logItem';row.innerHTML=`<div><b>${esc(d.code)} — ${esc(d.name)}</b><br>${esc(r.date||'')} • Masuk ${sumObj(r.inQty)} • Jualan ${sumObj(r.salesQty)}</div><button class="secondary" onclick="openRecordEdit(${r.id})">Edit</button>`;l.appendChild(row)})
+}
+function openDetail(id){
+  const d=designs.find(x=>x.id===Number(id));if(!d)return;const t=totalsForDesign(d.id);const m=document.getElementById('detailModal');m.dataset.id=d.id;
+  document.getElementById('detailTitle').textContent=`${d.code} — ${d.name}`;document.getElementById('detailMeta').textContent=d.category;document.getElementById('detailImg').src=d.image||'';
+  const tb=document.getElementById('detailRows');tb.innerHTML='';SIZES.forEach(s=>{const tr=document.createElement('tr');tr.innerHTML=`<td><b>${s}</b></td><td>${t.in[s]}</td><td>${t.sales[s]}</td><td class="bal">${t.balance[s]}</td>`;tb.appendChild(tr)});
   m.classList.remove('hidden');
 }
-function closeQuick(){document.getElementById('quickModal').classList.add('hidden')}
-function renderLog(){const l=document.getElementById('txLog');l.innerHTML='';if(!transactions.length){l.innerHTML='<div class="empty">Belum ada transaksi.</div>';return}transactions.slice(0,30).forEach(t=>{const p=products.find(x=>x.id===t.productId);const name=p?`${p.code} ${p.name}`:'Produk dipadam';const row=document.createElement('div');row.className='logItem';row.innerHTML=`<div><b>${esc(name)}</b><br>${esc(t.typeLabel)} • Saiz ${esc(t.size)} • ${esc(t.note||'')}</div><div>${t.qty!=null?esc(t.qty):''}<br><span class="muted">${new Date(t.at).toLocaleString('ms-MY')}</span></div>`;l.appendChild(row)})}
+function openDesignEdit(id){
+  const d=designs.find(x=>x.id===Number(id));if(!d)return;const m=document.getElementById('editDesignModal');m.dataset.id=d.id;editImageData='';
+  document.getElementById('editCode').value=d.code;document.getElementById('editName').value=d.name;document.getElementById('editCategory').value=d.category;document.getElementById('editNotes').value=d.notes||'';
+  const p=document.getElementById('editPreview');p.src=d.image||'';p.style.display=d.image?'block':'none';m.classList.remove('hidden');
+}
+function openRecordEdit(id){
+  const r=records.find(x=>x.id===Number(id));if(!r)return;const d=designs.find(x=>x.id===r.designId);const m=document.getElementById('editRecordModal');m.dataset.id=r.id;
+  document.getElementById('editRecordTitle').textContent=`${d.code} — ${d.name} | ${r.date||''}`;
+  const tb=document.getElementById('editRecordRows');tb.innerHTML='';SIZES.forEach(s=>{const tr=document.createElement('tr');tr.innerHTML=`<td><b>${s}</b></td><td><input class="rIn" data-size="${s}" type="number" min="0" value="${clamp(r.inQty[s])}"></td><td><input class="rSales" data-size="${s}" type="number" min="0" value="${clamp(r.salesQty[s])}"></td><td class="rBal bal" data-size="${s}">0</td>`;tb.appendChild(tr)});
+  tb.querySelectorAll('input').forEach(i=>i.addEventListener('input',updateRecordBalances));updateRecordBalances();m.classList.remove('hidden');
+}
+function updateRecordBalances(){
+  const id=Number(document.getElementById('editRecordModal').dataset.id),r=records.find(x=>x.id===id);if(!r)return;const before=records.filter(x=>x.designId===r.designId&&new Date(x.at)<new Date(r.at));const base={};SIZES.forEach(s=>base[s]=0);before.forEach(x=>SIZES.forEach(s=>base[s]+=clamp(x.inQty[s])-clamp(x.salesQty[s])));
+  SIZES.forEach(s=>{const i=clamp(document.querySelector(`.rIn[data-size="${s}"]`).value),sa=clamp(document.querySelector(`.rSales[data-size="${s}"]`).value);document.querySelector(`.rBal[data-size="${s}"]`).textContent=base[s]+i-sa})
+}
+
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
-document.getElementById('imageInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;pendingImage=await compress(f);const p=document.getElementById('preview');p.src=pendingImage;p.style.display='block'});
-document.getElementById('productForm').addEventListener('submit',async e=>{e.preventDefault();const code=document.getElementById('code').value.trim().toUpperCase(),name=document.getElementById('name').value.trim();if(!code||!name)return;if(products.some(p=>p.code.toUpperCase()===code)){document.getElementById('formMsg').textContent='Kod produk sudah digunakan.';return}const original={},balance={};document.querySelectorAll('#originalSizeGrid input').forEach(i=>original[i.dataset.size]=balance[i.dataset.size]=clamp(i.value));await add(P,{code,name,category:document.getElementById('category').value,originalDate:document.getElementById('originalDate').value,image:pendingImage,notes:document.getElementById('notes').value.trim(),original,balance,createdAt:new Date().toISOString()});document.getElementById('productForm').reset();pendingImage='';document.getElementById('preview').style.display='none';buildOriginalSizes();document.getElementById('formMsg').textContent='Stok asal berjaya disimpan.';await refresh()});
-document.getElementById('clearForm').addEventListener('click',()=>{document.getElementById('productForm').reset();pendingImage='';document.getElementById('preview').style.display='none';buildOriginalSizes()});
-['search','categoryFilter','sizeFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderDashboard));
+['designFilter','categoryFilter','sizeFilter'].forEach(id=>document.getElementById(id).addEventListener('input',renderSummary));
+document.getElementById('entryDesign').addEventListener('change',e=>buildEntry(e.target.value));
+document.getElementById('newDesignBtn').addEventListener('click',()=>document.getElementById('newDesignCard').classList.toggle('hidden'));
+document.getElementById('newImage').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;newImageData=await compress(f);const p=document.getElementById('newPreview');p.src=newImageData;p.style.display='block'});
+document.getElementById('saveNewDesign').addEventListener('click',async()=>{const code=document.getElementById('newCode').value.trim().toUpperCase(),name=document.getElementById('newName').value.trim();if(!code||!name){document.getElementById('newMsg').textContent='Isi kod dan nama design.';return}if(designs.some(d=>d.code.toUpperCase()===code)){document.getElementById('newMsg').textContent='Kod design sudah digunakan.';return}await add(DS,{code,name,category:document.getElementById('newCategory').value,image:newImageData,notes:document.getElementById('newNotes').value.trim(),createdAt:new Date().toISOString()});document.getElementById('newMsg').textContent='Design berjaya disimpan.';document.getElementById('newCode').value='';document.getElementById('newName').value='';document.getElementById('newNotes').value='';document.getElementById('newPreview').style.display='none';newImageData='';await refresh()});
+document.getElementById('saveEntry').addEventListener('click',async()=>{const id=Number(document.getElementById('entryCard').dataset.id);if(!id)return;const inQty={},salesQty={},base=totalsForDesign(id);let any=false;for(const s of SIZES){inQty[s]=clamp(document.querySelector(`.eIn[data-size="${s}"]`).value);salesQty[s]=clamp(document.querySelector(`.eSales[data-size="${s}"]`).value);if(inQty[s]||salesQty[s])any=true;if(base.balance[s]+inQty[s]-salesQty[s]<0){document.getElementById('entryMsg').textContent=`Jualan saiz ${s} melebihi baki stok.`;return}}if(!any){document.getElementById('entryMsg').textContent='Masukkan stok masuk atau jualan.';return}await add(RS,{designId:id,date:document.getElementById('entryDate').value,inQty,salesQty,at:new Date().toISOString()});document.getElementById('entryMsg').textContent='Rekod berjaya disimpan dan baki dikira automatik.';buildEntry(id);await refresh()});
 
-document.getElementById('editProduct').addEventListener('change',e=>openEdit(e.target.value));
-document.getElementById('editImageInput').addEventListener('change',async e=>{
-  const f=e.target.files[0];if(!f)return;
-  pendingEditImage=await compress(f);
-  const p=document.getElementById('editPreview');p.src=pendingEditImage;p.style.display='block';
-});
-document.getElementById('saveEdit').addEventListener('click',async()=>{
-  const id=Number(document.getElementById('editCard').dataset.id);
-  const p=products.find(x=>x.id===id); if(!p)return;
-  const newCode=document.getElementById('editCode').value.trim().toUpperCase();
-  const newName=document.getElementById('editName').value.trim();
-  if(!newCode||!newName){document.getElementById('editMsg').textContent='Kod dan nama design mesti diisi.';return}
-  if(products.some(x=>x.id!==id&&String(x.code).toUpperCase()===newCode)){
-    document.getElementById('editMsg').textContent='Kod produk sudah digunakan oleh design lain.';return;
-  }
-  p.code=newCode;p.name=newName;p.category=document.getElementById('editCategory').value;
-  p.originalDate=document.getElementById('editDate').value;
-  p.notes=document.getElementById('editNotes').value.trim();
-  if(pendingEditImage)p.image=pendingEditImage;
-  SIZES.forEach(s=>{
-    p.original[s]=clamp(document.querySelector(`.editOriginal[data-size="${s}"]`).value);
-    p.balance[s]=clamp(document.querySelector(`.editBalance[data-size="${s}"]`).value);
-  });
-  p.updatedAt=new Date().toISOString();
-  await put(P,p);
-  document.getElementById('editMsg').textContent='Pembetulan berjaya disimpan.';
-  await refresh();document.getElementById('editProduct').value=String(id);openEdit(id);
-});
-document.getElementById('deleteEdit').addEventListener('click',async()=>{
-  const id=Number(document.getElementById('editCard').dataset.id);
-  const p=products.find(x=>x.id===id);if(!p)return;
-  if(!confirm(`Padam ${p.code} - ${p.name}?`))return;
-  await new Promise((res,rej)=>{const r=db.transaction(P,'readwrite').objectStore(P).delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)});
-  document.getElementById('editCard').classList.add('hidden');
-  document.getElementById('editProduct').value='';
-  await refresh();
-});
+document.getElementById('closeDetail').addEventListener('click',()=>document.getElementById('detailModal').classList.add('hidden'));
+document.getElementById('editDesignBtn').addEventListener('click',()=>{const id=Number(document.getElementById('detailModal').dataset.id);document.getElementById('detailModal').classList.add('hidden');openDesignEdit(id)});
+document.getElementById('deleteDesignBtn').addEventListener('click',async()=>{const id=Number(document.getElementById('detailModal').dataset.id),d=designs.find(x=>x.id===id);if(!d||!confirm(`Padam design ${d.code} dan semua rekodnya?`))return;for(const r of records.filter(x=>x.designId===id))await remove(RS,r.id);await remove(DS,id);document.getElementById('detailModal').classList.add('hidden');await refresh()});
+document.getElementById('closeEditDesign').addEventListener('click',()=>document.getElementById('editDesignModal').classList.add('hidden'));
+document.getElementById('editImage').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;editImageData=await compress(f);const p=document.getElementById('editPreview');p.src=editImageData;p.style.display='block'});
+document.getElementById('saveDesignEdit').addEventListener('click',async()=>{const id=Number(document.getElementById('editDesignModal').dataset.id),d=designs.find(x=>x.id===id);if(!d)return;d.code=document.getElementById('editCode').value.trim().toUpperCase();d.name=document.getElementById('editName').value.trim();d.category=document.getElementById('editCategory').value;d.notes=document.getElementById('editNotes').value.trim();if(editImageData)d.image=editImageData;await put(DS,d);document.getElementById('editDesignModal').classList.add('hidden');await refresh()});
+document.getElementById('closeEditRecord').addEventListener('click',()=>document.getElementById('editRecordModal').classList.add('hidden'));
+document.getElementById('saveRecordEdit').addEventListener('click',async()=>{const id=Number(document.getElementById('editRecordModal').dataset.id),r=records.find(x=>x.id===id);if(!r)return;const before=records.filter(x=>x.designId===r.designId&&new Date(x.at)<new Date(r.at));const base={};SIZES.forEach(s=>base[s]=0);before.forEach(x=>SIZES.forEach(s=>base[s]+=clamp(x.inQty[s])-clamp(x.salesQty[s])));for(const s of SIZES){const i=clamp(document.querySelector(`.rIn[data-size="${s}"]`).value),sa=clamp(document.querySelector(`.rSales[data-size="${s}"]`).value);if(base[s]+i-sa<0){alert(`Jualan saiz ${s} melebihi stok.`);return}r.inQty[s]=i;r.salesQty[s]=sa}r.editedAt=new Date().toISOString();await put(RS,r);document.getElementById('editRecordModal').classList.add('hidden');await refresh()});
+document.getElementById('deleteRecordBtn').addEventListener('click',async()=>{const id=Number(document.getElementById('editRecordModal').dataset.id);if(!confirm('Padam rekod ini?'))return;await remove(RS,id);document.getElementById('editRecordModal').classList.add('hidden');await refresh()});
 
-
-
-document.getElementById('closeQuick').addEventListener('click',closeQuick);
-document.getElementById('quickModal').addEventListener('click',e=>{if(e.target.id==='quickModal')closeQuick()});
-
-document.getElementById('saveQuickStock').addEventListener('click',async()=>{
-  const id=Number(document.getElementById('quickModal').dataset.id),p=products.find(x=>x.id===id);if(!p)return;
-  SIZES.forEach(s=>{
-    const nb=clamp(document.querySelector(`.quickBalance[data-size="${s}"]`).value);
-    p.balance[s]=nb;
-    if(nb>clamp(p.original[s]))p.original[s]=nb;
-  });
-  p.updatedAt=new Date().toISOString();
-  await put(P,p);
-  document.getElementById('quickMsg').textContent='Baki stok berjaya dikemas kini.';
-  await refresh();openQuick(id);
-});
-
-document.getElementById('saveQuickSale').addEventListener('click',async()=>{
-  const id=Number(document.getElementById('quickModal').dataset.id),p=products.find(x=>x.id===id);if(!p)return;
-  const sales=[];
-  for(const s of SIZES){
-    const q=clamp(document.querySelector(`.quickSale[data-size="${s}"]`).value);
-    if(q>0){
-      if(clamp(p.balance[s])<q){document.getElementById('quickMsg').textContent=`Stok saiz ${s} tidak mencukupi.`;return}
-      sales.push([s,q]);
-    }
-  }
-  if(!sales.length){document.getElementById('quickMsg').textContent='Masukkan kuantiti jualan pada sekurang-kurangnya satu saiz.';return}
-  for(const [s,q] of sales){
-    p.balance[s]-=q;
-    await add(T,{productId:p.id,size:s,type:'sale',typeLabel:'Jual / Stok Keluar',qty:q,note:'Jualan pantas dari Baki Stok',at:new Date().toISOString()});
-  }
-  await put(P,p);
-  document.getElementById('quickMsg').textContent='Jualan berjaya direkod dan baki telah ditolak.';
-  await refresh();openQuick(id);
-});
-
-document.getElementById('editSaleSelect').addEventListener('change',e=>openSaleEdit(e.target.value));
-
-document.getElementById('saveSaleEdit').addEventListener('click',async()=>{
-  const id=Number(document.getElementById('editSaleCard').dataset.id);
-  const t=transactions.find(x=>x.id===id);
-  if(!t||t.type!=='sale'){document.getElementById('editSaleMsg').textContent='Rekod jualan tidak ditemui.';return}
-  const p=products.find(x=>x.id===t.productId);
-  if(!p){document.getElementById('editSaleMsg').textContent='Design produk tidak ditemui.';return}
-
-  const oldSize=t.size, oldQty=clamp(t.qty);
-  const newSize=document.getElementById('editSaleSize').value;
-  const newQty=clamp(document.getElementById('editSaleQty').value);
-  if(newQty<1){document.getElementById('editSaleMsg').textContent='Kuantiti jualan mesti sekurang-kurangnya 1.';return}
-
-  // Reverse the old sale first.
-  p.balance[oldSize]=clamp(p.balance[oldSize])+oldQty;
-
-  // Validate and apply the corrected sale.
-  if(clamp(p.balance[newSize])<newQty){
-    p.balance[oldSize]=Math.max(0,clamp(p.balance[oldSize])-oldQty);
-    document.getElementById('editSaleMsg').textContent='Stok tidak mencukupi untuk saiz dan kuantiti baharu.';
-    return;
-  }
-  p.balance[newSize]=clamp(p.balance[newSize])-newQty;
-
-  t.size=newSize;
-  t.qty=newQty;
-  t.note=document.getElementById('editSaleNote').value.trim();
-  t.editedAt=new Date().toISOString();
-
-  await put(P,p);
-  await put(T,t);
-  document.getElementById('editSaleMsg').textContent='Rekod jualan berjaya diedit.';
-  await refresh();
-  document.getElementById('editSaleSelect').value=String(id);
-  openSaleEdit(id);
-});
-
-document.getElementById('deleteSale').addEventListener('click',async()=>{
-  const id=Number(document.getElementById('editSaleCard').dataset.id);
-  const t=transactions.find(x=>x.id===id);
-  if(!t||t.type!=='sale')return;
-  const p=products.find(x=>x.id===t.productId);
-  if(!confirm('Padam rekod jualan ini dan pulangkan kuantiti ke stok?'))return;
-
-  if(p){
-    p.balance[t.size]=clamp(p.balance[t.size])+clamp(t.qty);
-    await put(P,p);
-  }
-  await remove(T,id);
-  document.getElementById('editSaleCard').classList.add('hidden');
-  document.getElementById('editSaleSelect').value='';
-  await refresh();
-});
-
-document.getElementById('txType').addEventListener('change',e=>document.getElementById('adjustLabel').classList.toggle('hidden',e.target.value!=='adjust'));
-document.getElementById('saveTx').addEventListener('click',async()=>{const pid=Number(document.getElementById('txProduct').value),size=document.getElementById('txSize').value,type=document.getElementById('txType').value,qty=clamp(document.getElementById('txQty').value),note=document.getElementById('txNote').value.trim(),p=products.find(x=>x.id===pid);if(!p){document.getElementById('txMsg').textContent='Sila pilih design.';return}let label='';if(type==='sale'){if(qty<1){document.getElementById('txMsg').textContent='Kuantiti mesti sekurang-kurangnya 1.';return}if(clamp(p.balance[size])<qty){document.getElementById('txMsg').textContent='Stok tidak mencukupi untuk saiz ini.';return}p.balance[size]-=qty;label='Jual / Stok Keluar'}else if(type==='restock'){if(qty<1){document.getElementById('txMsg').textContent='Kuantiti mesti sekurang-kurangnya 1.';return}p.balance[size]+=qty;p.original[size]+=qty;label='Tambah Stok'}else{const nb=clamp(document.getElementById('txNewBalance').value);p.balance[size]=nb;if(nb>p.original[size])p.original[size]=nb;label='Laras Baki'}await put(P,p);await add(T,{productId:p.id,size,type,typeLabel:label,qty:type==='adjust'?clamp(document.getElementById('txNewBalance').value):qty,note,at:new Date().toISOString()});document.getElementById('txMsg').textContent='Transaksi berjaya disimpan.';await refresh()});
-(async()=>{buildOriginalSizes();const d=new Date();document.getElementById('originalDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;await openDB();await refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
+(async()=>{const d=new Date();document.getElementById('entryDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;await openDB();await refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
 </script>
 </body>
 </html>
