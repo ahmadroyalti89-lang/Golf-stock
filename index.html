@@ -27,6 +27,15 @@ button{min-height:44px;border:0;border-radius:10px;padding:10px 12px;font-weight
 .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.badge{font-size:11px;padding:4px 7px;border-radius:999px;background:#eef2f7}.summary{display:flex;flex-wrap:wrap;gap:12px;margin-top:7px;font-size:13px}.sold{color:var(--green);font-weight:800}.low{color:var(--amber);font-weight:800}.zero{color:var(--red);font-weight:800}
 .log{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:12px}.logItem{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .preview{width:100%;max-height:240px;object-fit:contain;border:1px dashed var(--line);border-radius:12px;background:#fff;display:none;margin-top:8px}.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px 8px}
+
+.quickBtn{margin-left:auto;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;min-height:38px;padding:7px 10px}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}
+.modalBox{width:100%;max-width:720px;max-height:88vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.modalHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.modalHead h2{font-size:18px;margin:0}.closeBtn{background:#f3f4f6;min-width:44px}
+.quickRow{display:grid;grid-template-columns:56px 1fr 1fr;gap:7px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.quickRow b{text-align:center}.quickRow input{text-align:center;padding:10px}
+.quickActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+
 @media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}.toolbar{grid-template-columns:1fr 220px 220px}.sizeGrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
@@ -162,6 +171,26 @@ button{min-height:44px;border:0;border-radius:10px;padding:10px 12px;font-weight
     </div>
     <div class="card"><strong>Transaksi Terkini</strong><div id="txLog" class="log"></div></div>
   </section>
+
+<div id="quickModal" class="modal hidden">
+  <div class="modalBox">
+    <div class="modalHead">
+      <div><h2 id="quickTitle">Edit Stok & Jualan</h2><div id="quickSub" class="muted"></div></div>
+      <button id="closeQuick" class="closeBtn" type="button">✕</button>
+    </div>
+    <div class="muted">Baki semasa boleh dibetulkan terus. Untuk jualan, masukkan kuantiti pada ruangan “Jual”.</div>
+    <div style="display:grid;grid-template-columns:56px 1fr 1fr;gap:7px;margin-top:10px;font-size:12px;font-weight:800;text-align:center">
+      <span>Saiz</span><span>Baki</span><span>Jual</span>
+    </div>
+    <div id="quickGrid"></div>
+    <div class="quickActions">
+      <button id="saveQuickStock" class="secondary" type="button">Simpan Baki</button>
+      <button id="saveQuickSale" class="success" type="button">Rekod Jualan</button>
+    </div>
+    <div id="quickMsg" class="muted" style="margin-top:8px"></div>
+  </div>
+</div>
+
 </div>
 
 <script>
@@ -184,7 +213,7 @@ function renderDashboard(){document.getElementById('sumOriginal').textContent=pr
 const q=document.getElementById('search').value.trim().toLowerCase(),cf=document.getElementById('categoryFilter').value,sf=document.getElementById('sizeFilter').value,l=document.getElementById('productList');l.innerHTML='';
 const arr=products.filter(p=>{if(q&&!(`${p.code} ${p.name}`.toLowerCase().includes(q)))return false;if(cf&&p.category!==cf)return false;if(sf&&clamp(p.balance[sf])<=0)return false;return true});
 if(!arr.length){l.innerHTML='<div class="empty">Belum ada stok atau tiada produk sepadan.</div>';return}
-arr.forEach(p=>{const b=total(p.balance),o=total(p.original),out=o-b,d=document.createElement('div');d.className='card';d.innerHTML=`<div class="product"><img class="thumb" src="${p.image||''}" alt="${esc(p.name)}"><div><div class="code">${esc(p.code)}</div><div>${esc(p.name)}</div><div class="meta">${esc(p.category)}</div><div class="badges">${SIZES.map(s=>`<span class="badge">${s}: ${clamp(p.balance[s])}</span>`).join('')}</div><div class="summary"><span>Asal: <b>${o}</b></span><span>Baki: <b class="${b===0?'zero':b<=3?'low':''}">${b}</b></span><span>Keluar: <b class="sold">${out}</b></span></div></div></div>`;l.appendChild(d)})}
+arr.forEach(p=>{const b=total(p.balance),o=total(p.original),out=o-b,d=document.createElement('div');d.className='card';d.innerHTML=`<div class="product"><img class="thumb" src="${p.image||''}" alt="${esc(p.name)}"><div><div style="display:flex;align-items:flex-start;gap:8px"><div style="flex:1"><div class="code">${esc(p.code)}</div><div>${esc(p.name)}</div><div class="meta">${esc(p.category)}</div></div><button class="quickBtn" type="button" onclick="openQuick(${p.id})">✏️ Edit</button></div><div class="badges">${SIZES.map(s=>`<span class="badge">${s}: ${clamp(p.balance[s])}</span>`).join('')}</div><div class="summary"><span>Asal: <b>${o}</b></span><span>Baki: <b class="${b===0?'zero':b<=3?'low':''}">${b}</b></span><span>Keluar: <b class="sold">${out}</b></span></div></div></div>`;l.appendChild(d)})}
 function renderTxProducts(){
 const opts='<option value="">-- Pilih produk --</option>'+products.map(p=>`<option value="${p.id}">${esc(p.code)} — ${esc(p.name)}</option>`).join('');
 const tx=document.getElementById('txProduct'), ed=document.getElementById('editProduct');
@@ -243,6 +272,22 @@ function openSaleEdit(id){
   document.getElementById('editSaleNote').value=t.note||'';
   document.getElementById('editSaleMsg').textContent='';
 }
+
+function openQuick(id){
+  const p=products.find(x=>x.id===Number(id));if(!p)return;
+  const m=document.getElementById('quickModal');m.dataset.id=p.id;
+  document.getElementById('quickTitle').textContent='Edit Stok & Jualan';
+  document.getElementById('quickSub').textContent=`${p.code} — ${p.name}`;
+  document.getElementById('quickMsg').textContent='';
+  const g=document.getElementById('quickGrid');g.innerHTML='';
+  SIZES.forEach(s=>{
+    const r=document.createElement('div');r.className='quickRow';
+    r.innerHTML=`<b>${s}</b><input class="quickBalance" data-size="${s}" type="number" min="0" value="${clamp(p.balance[s])}"><input class="quickSale" data-size="${s}" type="number" min="0" value="0">`;
+    g.appendChild(r);
+  });
+  m.classList.remove('hidden');
+}
+function closeQuick(){document.getElementById('quickModal').classList.add('hidden')}
 function renderLog(){const l=document.getElementById('txLog');l.innerHTML='';if(!transactions.length){l.innerHTML='<div class="empty">Belum ada transaksi.</div>';return}transactions.slice(0,30).forEach(t=>{const p=products.find(x=>x.id===t.productId);const name=p?`${p.code} ${p.name}`:'Produk dipadam';const row=document.createElement('div');row.className='logItem';row.innerHTML=`<div><b>${esc(name)}</b><br>${esc(t.typeLabel)} • Saiz ${esc(t.size)} • ${esc(t.note||'')}</div><div>${t.qty!=null?esc(t.qty):''}<br><span class="muted">${new Date(t.at).toLocaleString('ms-MY')}</span></div>`;l.appendChild(row)})}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
 document.getElementById('imageInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;pendingImage=await compress(f);const p=document.getElementById('preview');p.src=pendingImage;p.style.display='block'});
@@ -288,6 +333,43 @@ document.getElementById('deleteEdit').addEventListener('click',async()=>{
   await refresh();
 });
 
+
+
+document.getElementById('closeQuick').addEventListener('click',closeQuick);
+document.getElementById('quickModal').addEventListener('click',e=>{if(e.target.id==='quickModal')closeQuick()});
+
+document.getElementById('saveQuickStock').addEventListener('click',async()=>{
+  const id=Number(document.getElementById('quickModal').dataset.id),p=products.find(x=>x.id===id);if(!p)return;
+  SIZES.forEach(s=>{
+    const nb=clamp(document.querySelector(`.quickBalance[data-size="${s}"]`).value);
+    p.balance[s]=nb;
+    if(nb>clamp(p.original[s]))p.original[s]=nb;
+  });
+  p.updatedAt=new Date().toISOString();
+  await put(P,p);
+  document.getElementById('quickMsg').textContent='Baki stok berjaya dikemas kini.';
+  await refresh();openQuick(id);
+});
+
+document.getElementById('saveQuickSale').addEventListener('click',async()=>{
+  const id=Number(document.getElementById('quickModal').dataset.id),p=products.find(x=>x.id===id);if(!p)return;
+  const sales=[];
+  for(const s of SIZES){
+    const q=clamp(document.querySelector(`.quickSale[data-size="${s}"]`).value);
+    if(q>0){
+      if(clamp(p.balance[s])<q){document.getElementById('quickMsg').textContent=`Stok saiz ${s} tidak mencukupi.`;return}
+      sales.push([s,q]);
+    }
+  }
+  if(!sales.length){document.getElementById('quickMsg').textContent='Masukkan kuantiti jualan pada sekurang-kurangnya satu saiz.';return}
+  for(const [s,q] of sales){
+    p.balance[s]-=q;
+    await add(T,{productId:p.id,size:s,type:'sale',typeLabel:'Jual / Stok Keluar',qty:q,note:'Jualan pantas dari Baki Stok',at:new Date().toISOString()});
+  }
+  await put(P,p);
+  document.getElementById('quickMsg').textContent='Jualan berjaya direkod dan baki telah ditolak.';
+  await refresh();openQuick(id);
+});
 
 document.getElementById('editSaleSelect').addEventListener('change',e=>openSaleEdit(e.target.value));
 
