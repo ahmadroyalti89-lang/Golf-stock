@@ -16,13 +16,13 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;paddin
 header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:12px;opacity:.8}
 .wrap{max-width:1050px;margin:auto;padding:12px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
 .tab{border:1px solid var(--line);background:#fff;color:var(--text);padding:11px 8px;border-radius:10px;font-weight:700;min-height:44px}.tab.active{background:var(--navy);color:#fff}
-.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:22px;margin-top:3px}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 8px rgba(15,23,42,.04)}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:22px;margin-top:3px}
 .grid2{display:grid;grid-template-columns:1fr;gap:10px}.toolbar{display:grid;grid-template-columns:1fr;gap:8px}
 label span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}input,select,textarea,button{font:inherit;font-size:16px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}textarea{min-height:72px}
 button{min-height:44px;border:0;border-radius:10px;padding:10px 12px;font-weight:700}.primary{background:var(--blue);color:#fff}.success{background:#dcfce7;color:#166534}.danger{background:#fee2e2;color:#991b1b}.ghost{background:#fff;border:1px solid var(--line)}.secondary{background:#eef2ff;color:#1e3a8a}
 .actions{display:flex;flex-wrap:wrap;gap:8px}.muted{font-size:12px;color:var(--muted)}.preview{width:100%;max-height:240px;object-fit:contain;border:1px dashed var(--line);border-radius:12px;background:#fff;display:none;margin-top:8px}
-.product{display:grid;grid-template-columns:92px 1fr;gap:10px}.thumb{width:92px;height:92px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}.code{font-weight:800}.meta{font-size:12px;color:var(--muted);margin-top:3px}
+.product{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start}.thumb{width:92px;height:92px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}.code{font-weight:800}.meta{font-size:12px;color:var(--muted);margin-top:3px}
 .stockTable{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}table{width:100%;border-collapse:collapse;min-width:680px}th,td{border-bottom:1px solid var(--line);padding:7px;text-align:center}th{font-size:12px;background:#f8fafc}td:first-child,th:first-child{text-align:left}
 .in{color:var(--green);font-weight:800}.out{color:var(--red);font-weight:800}.bal{color:var(--blue);font-weight:800}.summary{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:13px}
 .quickBtn{margin-left:auto;background:#eef2ff;color:#1e3a8a;border:1px solid #c7d2fe;min-height:38px;padding:7px 10px}.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px 8px}
@@ -34,20 +34,27 @@ button{min-height:44px;border:0;border-radius:10px;padding:10px 12px;font-weight
 </style>
 </head>
 <body>
-<header><h1>Golf Stock Manager</h1><p>Stok Masuk + Jualan = Baki Stok</p></header>
+<header>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="font-size:24px">☰</div>
+        <div style="flex:1"><h1>Golf Stock Manager</h1><p>Rumusan stok berdasarkan design & saiz</p></div>
+        <div style="font-size:20px">⌕</div>
+      </div>
+    </header>
 <div class="wrap">
-  <div class="tabs">
-    <button class="tab active" data-tab="summary">Rumusan</button>
-    <button class="tab" data-tab="entry">Stok & Jualan</button>
-    <button class="tab" data-tab="records">Rekod</button>
-  </div>
+  <div class="tabs" style="grid-template-columns:repeat(4,1fr)">
+      <button class="tab active" data-tab="summary">Rumusan</button>
+      <button class="tab" data-tab="entry">Stok & Jualan</button>
+      <button class="tab" data-tab="records">Rekod</button>
+      <button class="tab" data-tab="report">Laporan</button>
+    </div>
 
   <section id="summary" class="panel active">
     <div class="stats">
-      <div class="stat"><span>Jumlah Design</span><b id="sumDesign">0</b></div>
-      <div class="stat"><span>Jumlah Stok Masuk</span><b id="sumIn">0</b></div>
-      <div class="stat"><span>Jumlah Jualan</span><b id="sumSales">0</b></div>
-      <div class="stat"><span>Baki Stok</span><b id="sumBalance">0</b></div>
+      <div class="stat"><span style="color:#2563eb">Jumlah Design</span><b id="sumDesign">0</b><small class="muted">jenis</small></div>
+      <div class="stat"><span style="color:#15803d">Jumlah Stok Masuk</span><b id="sumIn">0</b><small class="muted">unit</small></div>
+      <div class="stat"><span style="color:#dc2626">Jumlah Jualan</span><b id="sumSales">0</b><small class="muted">unit</small></div>
+      <div class="stat"><span style="color:#1d4ed8">Baki Stok</span><b id="sumBalance">0</b><small class="muted">unit</small></div>
     </div>
     <div class="card">
       <div class="toolbar">
@@ -61,11 +68,14 @@ button{min-height:44px;border:0;border-radius:10px;padding:10px 12px;font-weight
 
   <section id="entry" class="panel">
     <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong>Stok Masuk & Jualan</strong><span class="muted">1 skrin input</span>
+      </div>
       <div class="grid2">
         <label><span>Kod / Design</span><select id="entryDesign"><option value="">-- Pilih design sedia ada --</option></select></label>
         <label><span>Tarikh</span><input id="entryDate" type="date"></label>
       </div>
-      <div class="actions" style="margin-top:10px"><button id="newDesignBtn" class="secondary" type="button">+ Design Baru</button></div>
+      <div class="actions" style="margin-top:10px"><button id="newDesignBtn" class="primary" type="button">+ Masukkan Design / Gambar</button></div>
     </div>
 
     <div id="newDesignCard" class="card hidden">
@@ -98,6 +108,20 @@ button{min-height:44px;border:0;border-radius:10px;padding:10px 12px;font-weight
   <section id="records" class="panel">
     <div class="card"><strong>Rekod Stok Masuk & Jualan</strong><div id="recordList"></div></div>
   </section>
+
+  <section id="report" class="panel">
+    <div class="card">
+      <strong>Laporan</strong>
+      <div style="display:grid;gap:10px;margin-top:10px">
+        <button class="secondary" type="button" onclick="showReport('summary')">📊 Laporan Rumusan Stok</button>
+        <button class="secondary" type="button" onclick="showReport('in')">📥 Laporan Stok Masuk</button>
+        <button class="secondary" type="button" onclick="showReport('sales')">📤 Laporan Jualan</button>
+        <button class="secondary" type="button" onclick="showReport('design')">🧾 Laporan Mengikut Design</button>
+      </div>
+      <div id="reportBox" style="margin-top:12px"></div>
+    </div>
+  </section>
+
 </div>
 
 <div id="detailModal" class="modal hidden">
@@ -259,6 +283,30 @@ document.getElementById('saveDesignEdit').addEventListener('click',async()=>{con
 document.getElementById('closeEditRecord').addEventListener('click',()=>document.getElementById('editRecordModal').classList.add('hidden'));
 document.getElementById('saveRecordEdit').addEventListener('click',async()=>{const id=Number(document.getElementById('editRecordModal').dataset.id),r=records.find(x=>x.id===id);if(!r)return;const before=records.filter(x=>x.designId===r.designId&&new Date(x.at)<new Date(r.at));const base={};SIZES.forEach(s=>base[s]=0);before.forEach(x=>SIZES.forEach(s=>base[s]+=clamp(x.inQty[s])-clamp(x.salesQty[s])));for(const s of SIZES){const i=clamp(document.querySelector(`.rIn[data-size="${s}"]`).value),sa=clamp(document.querySelector(`.rSales[data-size="${s}"]`).value);if(base[s]+i-sa<0){alert(`Jualan saiz ${s} melebihi stok.`);return}r.inQty[s]=i;r.salesQty[s]=sa}r.editedAt=new Date().toISOString();await put(RS,r);document.getElementById('editRecordModal').classList.add('hidden');await refresh()});
 document.getElementById('deleteRecordBtn').addEventListener('click',async()=>{const id=Number(document.getElementById('editRecordModal').dataset.id);if(!confirm('Padam rekod ini?'))return;await remove(RS,id);document.getElementById('editRecordModal').classList.add('hidden');await refresh()});
+
+
+function showReport(type){
+  const box=document.getElementById('reportBox');
+  if(type==='summary'){
+    box.innerHTML=`<div class="stats">
+      <div class="stat"><span>Design</span><b>${designs.length}</b></div>
+      <div class="stat"><span>Stok Masuk</span><b>${designs.reduce((a,d)=>a+sumObj(totalsForDesign(d.id).in),0)}</b></div>
+      <div class="stat"><span>Jualan</span><b>${designs.reduce((a,d)=>a+sumObj(totalsForDesign(d.id).sales),0)}</b></div>
+      <div class="stat"><span>Baki</span><b>${designs.reduce((a,d)=>a+sumObj(totalsForDesign(d.id).balance),0)}</b></div>
+    </div>`;
+  } else if(type==='in' || type==='sales'){
+    const title=type==='in'?'Stok Masuk':'Jualan';
+    box.innerHTML=`<h3 style="margin:6px 0">${title}</h3>`+designs.map(d=>{
+      const t=totalsForDesign(d.id),o=type==='in'?t.in:t.sales;
+      return `<div class="card"><b>${esc(d.code)} — ${esc(d.name)}</b><div class="badges">${SIZES.map(s=>`<span class="badge">${s}: ${o[s]}</span>`).join('')}</div><div class="summary">Jumlah: <b>${sumObj(o)}</b></div></div>`;
+    }).join('');
+  } else {
+    box.innerHTML=designs.map(d=>{
+      const t=totalsForDesign(d.id);
+      return `<div class="card"><b>${esc(d.code)} — ${esc(d.name)}</b><div class="summary"><span>Masuk <b class="in">${sumObj(t.in)}</b></span><span>Jualan <b class="out">${sumObj(t.sales)}</b></span><span>Baki <b class="bal">${sumObj(t.balance)}</b></span></div></div>`;
+    }).join('');
+  }
+}
 
 (async()=>{const d=new Date();document.getElementById('entryDate').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;await openDB();await refresh();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})})();
 </script>
