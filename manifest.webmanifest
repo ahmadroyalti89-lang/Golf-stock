@@ -3,6 +3,6 @@
   "short_name": "Golf Stock",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f5f7fb",
-  "theme_color": "#0f172a"
+  "background_color": "#f6f8fc",
+  "theme_color": "#0b1b3a"
 }
